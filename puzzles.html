@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzles - LearnHub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>LearnHub</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="puzzles.html" class="nav-link active">Puzzles</a></li>
+                <li><a href="quizzes.html" class="nav-link">Quizzes</a></li>
+                <li><a href="progress.html" class="nav-link">My Progress</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <h1>Interactive Puzzles</h1>
+        <p>Challenge yourself with logic puzzles and coding challenges</p>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+        <div class="filter-group">
+            <label for="difficulty">Difficulty:</label>
+            <select id="difficulty">
+                <option value="all">All Levels</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="category">Category:</label>
+            <select id="category">
+                <option value="all">All Categories</option>
+                <option value="logic">Logic</option>
+                <option value="math">Math</option>
+                <option value="code">Coding</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- Puzzles Grid -->
+    <section class="content-container">
+        <div class="puzzles-grid" id="puzzlesGrid">
+            <!-- Puzzles will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Puzzle Modal -->
+    <div id="puzzleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePuzzleModal()">&times;</span>
+            <div class="puzzle-container" id="puzzleContainer">
+                <!-- Puzzle content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 LearnHub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Puzzle data
+        const puzzles = [
+            {
+                id: 1,
+                title: 'Number Sequence',
+                difficulty: 'easy',
+                category: 'logic',
+                description: 'Complete the sequence: 2, 4, 6, 8, ?',
+                type: 'multiple-choice',
+                question: 'What is the next number in the sequence: 2, 4, 6, 8, ?',
+                options: ['9', '10', '11', '12'],
+                answer: '10',
+                explanation: 'This is a simple arithmetic sequence where each number increases by 2.'
+            },
+            {
+                id: 2,
+                title: 'Logic Gate',
+                difficulty: 'medium',
+                category: 'logic',
+                description: 'If A=1 and B=0, what is A OR B?',
+                type: 'multiple-choice',
+                question: 'If A=1 and B=0, what is A OR B?',
+                options: ['0', '1', 'undefined', 'Both'],
+                answer: '1',
+                explanation: 'The OR operation returns 1 if at least one input is 1. Since A=1, the result is 1.'
+            },
+            {
+                id: 3,
+                title: 'Math Challenge',
+                difficulty: 'medium',
+                category: 'math',
+                description: 'Solve: x² - 5x + 6 = 0',
+                type: 'multiple-choice',
+                question: 'Solve the quadratic equation: x² - 5x + 6 = 0',
+                options: ['x=1, x=6', 'x=2, x=3', 'x=0, x=5', 'x=-2, x=-3'],
+                answer: 'x=2, x=3',
+                explanation: 'Factoring: (x-2)(x-3)=0, so x=2 or x=3'
+            },
+            {
+                id: 4,
+                title: 'Code Puzzle',
+                difficulty: 'easy',
+                category: 'code',
+                description: 'What will this output? console.log(2+2);',
+                type: 'multiple-choice',
+                question: 'What will this JavaScript code output? console.log(2+2);',
+                options: ['22', '4', '"4"', 'undefined'],
+                answer: '4',
+                explanation: 'The + operator adds the numbers 2 and 2, resulting in 4.'
+            },
+            {
+                id: 5,
+                title: 'Pattern Recognition',
+                difficulty: 'hard',
+                category: 'logic',
+                description: 'Find the pattern: 1, 1, 2, 3, 5, 8, 13, ?',
+                type: 'multiple-choice',
+                question: 'Identify the pattern: 1, 1, 2, 3, 5, 8, 13, ?',
+                options: ['21', '20', '18', '15'],
+                answer: '21',
+                explanation: 'This is the Fibonacci sequence where each number is the sum of the two preceding ones.'
+            },
+            {
+                id: 6,
+                title: 'Probability Puzzle',
+                difficulty: 'medium',
+                category: 'math',
+                description: 'If you flip a coin, what is the probability of getting heads?',
+                type: 'multiple-choice',
+                question: 'If you flip a fair coin, what is the probability of getting heads?',
+                options: ['25%', '50%', '75%', '100%'],
+                answer: '50%',
+                explanation: 'A fair coin has two equally likely outcomes, so each has a 50% probability.'
+            }
+        ];
+
+        // Load puzzles on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPuzzles(puzzles);
+            setupFilterListeners();
+        });
+
+        function loadPuzzles(puzzlesToLoad) {
+            const grid = document.getElementById('puzzlesGrid');
+            grid.innerHTML = '';
+
+            puzzlesToLoad.forEach(puzzle => {
+                const card = document.createElement('div');
+                card.className = `puzzle-card puzzle-${puzzle.difficulty}`;
+                card.innerHTML = `
+                    <div class="puzzle-header">
+                        <span class="difficulty-badge ${puzzle.difficulty}">${puzzle.difficulty.toUpperCase()}</span>
+                        <span class="category-badge">${puzzle.category.toUpperCase()}</span>
+                    </div>
+                    <h3>${puzzle.title}</h3>
+                    <p>${puzzle.description}</p>
+                    <button class="btn btn-secondary" onclick="openPuzzle(${puzzle.id})">Solve Now</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function setupFilterListeners() {
+            document.getElementById('difficulty').addEventListener('change', applyFilters);
+            document.getElementById('category').addEventListener('change', applyFilters);
+        }
+
+        function applyFilters() {
+            const difficulty = document.getElementById('difficulty').value;
+            const category = document.getElementById('category').value;
+
+            const filtered = puzzles.filter(puzzle => {
+                return (difficulty === 'all' || puzzle.difficulty === difficulty) &&
+                       (category === 'all' || puzzle.category === category);
+            });
+
+            loadPuzzles(filtered);
+        }
+
+        function openPuzzle(puzzleId) {
+            const puzzle = puzzles.find(p => p.id === puzzleId);
+            const container = document.getElementById('puzzleContainer');
+            
+            let optionsHTML = puzzle.options.map((option, index) => `
+                <label class="option-label">
+                    <input type="radio" name="answer" value="${option}">
+                    <span>${option}</span>
+                </label>
+            `).join('');
+
+            container.innerHTML = `
+                <h2>${puzzle.title}</h2>
+                <div class="puzzle-info">
+                    <span class="difficulty-badge ${puzzle.difficulty}">${puzzle.difficulty.toUpperCase()}</span>
+                    <span class="category-badge">${puzzle.category.toUpperCase()}</span>
+                </div>
+                <div class="puzzle-question">
+                    <h3>${puzzle.question}</h3>
+                </div>
+                <div class="puzzle-options">
+                    ${optionsHTML}
+                </div>
+                <button class="btn btn-primary" onclick="submitPuzzle(${puzzleId})">Submit Answer</button>
+                <div id="puzzleResult"></div>
+            `;
+
+            document.getElementById('puzzleModal').style.display = 'block';
+        }
+
+        function closePuzzleModal() {
+            document.getElementById('puzzleModal').style.display = 'none';
+        }
+
+        function submitPuzzle(puzzleId) {
+            const puzzle = puzzles.find(p => p.id === puzzleId);
+            const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+
+            if (!selectedAnswer) {
+                alert('Please select an answer');
+                return;
+            }
+
+            const resultDiv = document.getElementById('puzzleResult');
+            const isCorrect = selectedAnswer.value === puzzle.answer;
+
+            if (isCorrect) {
+                resultDiv.innerHTML = `
+                    <div class="result-correct">
+                        <h4>✓ Correct!</h4>
+                        <p>${puzzle.explanation}</p>
+                    </div>
+                `;
+                updateProgress('puzzle', true);
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="result-incorrect">
+                        <h4>✗ Incorrect</h4>
+                        <p>Your answer: <strong>${selectedAnswer.value}</strong></p>
+                        <p>Correct answer: <strong>${puzzle.answer}</strong></p>
+                        <p>${puzzle.explanation}</p>
+                    </div>
+                `;
+                updateProgress('puzzle', false);
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('puzzleModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

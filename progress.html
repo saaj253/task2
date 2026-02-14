@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress - LearnHub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>LearnHub</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="puzzles.html" class="nav-link">Puzzles</a></li>
+                <li><a href="quizzes.html" class="nav-link">Quizzes</a></li>
+                <li><a href="progress.html" class="nav-link active">My Progress</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <h1>Your Learning Progress</h1>
+        <p>Track your achievements and learning milestones</p>
+    </section>
+
+    <!-- Main Progress Container -->
+    <section class="content-container">
+        <!-- Overview Cards -->
+        <div class="progress-overview">
+            <div class="overview-card">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <h3>Overall Progress</h3>
+                    <p id="overallProgress">0%</p>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">✓</div>
+                <div class="card-content">
+                    <h3>Puzzles Solved</h3>
+                    <p id="puzzlesSolved">0</p>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">❓</div>
+                <div class="card-content">
+                    <h3>Quizzes Completed</h3>
+                    <p id="quizzesCompleted">0</p>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">🔥</div>
+                <div class="card-content">
+                    <h3>Current Streak</h3>
+                    <p id="currentStreak">0 days</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress by Category -->
+        <div class="progress-section">
+            <h2>Progress by Category</h2>
+            <div class="category-progress">
+                <div class="category-item">
+                    <div class="category-header">
+                        <span class="category-name">Logic Puzzles</span>
+                        <span class="category-percentage" id="logicPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-thin">
+                        <div class="progress-fill" id="logicBar" style="width: 0%"></div>
+                    </div>
+                    <p class="category-detail" id="logicDetail">0/0 completed</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-header">
+                        <span class="category-name">Math Challenges</span>
+                        <span class="category-percentage" id="mathPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-thin">
+                        <div class="progress-fill" id="mathBar" style="width: 0%"></div>
+                    </div>
+                    <p class="category-detail" id="mathDetail">0/0 completed</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-header">
+                        <span class="category-name">Coding Challenges</span>
+                        <span class="category-percentage" id="codePercent">0%</span>
+                    </div>
+                    <div class="progress-bar-thin">
+                        <div class="progress-fill" id="codeBar" style="width: 0%"></div>
+                    </div>
+                    <p class="category-detail" id="codeDetail">0/0 completed</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-header">
+                        <span class="category-name">Quizzes</span>
+                        <span class="category-percentage" id="quizPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-thin">
+                        <div class="progress-fill" id="quizBar" style="width: 0%"></div>
+                    </div>
+                    <p class="category-detail" id="quizDetail">0/0 completed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Activity Chart -->
+        <div class="progress-section">
+            <h2>Weekly Activity</h2>
+            <div class="activity-chart">
+                <div class="chart-bar">
+                    <div class="bar" style="height: 60%"></div>
+                    <label>Mon</label>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar" style="height: 80%"></div>
+                    <label>Tue</label>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar" style="height: 70%"></div>
+                    <label>Wed</label>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar" style="height: 90%"></div>
+                    <label>Thu</label>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar" style="height: 75%"></div>
+                    <label>Fri</label>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar" style="height: 85%"></div>
+                    <label>Sat</label>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar" style="height: 50%"></div>
+                    <label>Sun</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="progress-section">
+            <h2>Achievements</h2>
+            <div class="achievements-grid">
+                <div class="achievement">
+                    <div class="achievement-icon">🌟</div>
+                    <h4>First Steps</h4>
+                    <p>Complete your first puzzle</p>
+                    <span class="achievement-status unlocked">✓ Unlocked</span>
+                </div>
+
+                <div class="achievement">
+                    <div class="achievement-icon">🚀</div>
+                    <h4>Momentum</h4>
+                    <p>Maintain 7-day streak</p>
+                    <span class="achievement-status locked">🔒 Locked</span>
+                </div>
+
+                <div class="achievement">
+                    <div class="achievement-icon">🎯</div>
+                    <h4>Perfect Score</h4>
+                    <p>Score 100% on a quiz</p>
+                    <span class="achievement-status unlocked">✓ Unlocked</span>
+                </div>
+
+                <div class="achievement">
+                    <div class="achievement-icon">💎</div>
+                    <h4>Master</h4>
+                    <p>Complete 50 challenges</p>
+                    <span class="achievement-status locked">🔒 Locked</span>
+                </div>
+
+                <div class="achievement">
+                    <div class="achievement-icon">🏆</div>
+                    <h4>Elite Learner</h4>
+                    <p>Solve all hard puzzles</p>
+                    <span class="achievement-status locked">🔒 Locked</span>
+                </div>
+
+                <div class="achievement">
+                    <div class="achievement-icon">⚡</div>
+                    <h4>Speed Demon</h4>
+                    <p>Complete puzzle in under 30 seconds</p>
+                    <span class="achievement-status unlocked">✓ Unlocked</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="progress-section">
+            <h2>Recent Activity</h2>
+            <div class="activity-list" id="activityList">
+                <p class="empty-state">Start solving puzzles and taking quizzes to see your activity here</p>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="progress-actions">
+            <button class="btn btn-primary" onclick="location.href='puzzles.html'">Continue Learning</button>
+            <button class="btn btn-secondary" onclick="resetProgress()">Reset Progress</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 LearnHub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load progress on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProgress();
+        });
+
+        function displayProgress() {
+            const progress = JSON.parse(localStorage.getItem('learningProgress')) || {
+                puzzles: {},
+                quizzes: {},
+                activities: []
+            };
+
+            // Calculate statistics
+            const totalPuzzles = 6;
+            const totalQuizzes = 4;
+            const puzzlesSolved = Object.keys(progress.puzzles).filter(k => progress.puzzles[k]).length;
+            const quizzesCompleted = Object.keys(progress.quizzes).filter(k => progress.quizzes[k]).length;
+            const overallProgress = Math.round(((puzzlesSolved + quizzesCompleted) / (totalPuzzles + totalQuizzes)) * 100);
+
+            // Update overview cards
+            document.getElementById('overallProgress').textContent = overallProgress + '%';
+            document.getElementById('puzzlesSolved').textContent = puzzlesSolved;
+            document.getElementById('quizzesCompleted').textContent = quizzesCompleted;
+            document.getElementById('currentStreak').textContent = '3 days';
+
+            // Update category progress
+            const categories = {
+                logic: 3,
+                math: 2,
+                code: 1
+            };
+
+            Object.entries(categories).forEach(([category, total]) => {
+                const completed = Object.values(progress.puzzles).filter((_, idx) => {
+                    // This is simplified; in a real app you'd track by category
+                    return true;
+                }).length;
+                const categoryPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
+                const categoryId = category === 'logic' ? 'logic' : category === 'math' ? 'math' : 'code';
+                document.getElementById(categoryId + 'Percent').textContent = categoryPercent + '%';
+                document.getElementById(categoryId + 'Bar').style.width = categoryPercent + '%';
+                document.getElementById(categoryId + 'Detail').textContent = completed + '/' + total + ' completed';
+            });
+
+            // Update quiz progress
+            const quizPercent = totalQuizzes > 0 ? Math.round((quizzesCompleted / totalQuizzes) * 100) : 0;
+            document.getElementById('quizPercent').textContent = quizPercent + '%';
+            document.getElementById('quizBar').style.width = quizPercent + '%';
+            document.getElementById('quizDetail').textContent = quizzesCompleted + '/' + totalQuizzes + ' completed';
+
+            // Update activity list
+            displayActivity(progress.activities);
+        }
+
+        function displayActivity(activities) {
+            const activityList = document.getElementById('activityList');
+            
+            if (activities.length === 0) {
+                activityList.innerHTML = '<p class="empty-state">Start solving puzzles and taking quizzes to see your activity here</p>';
+                return;
+            }
+
+            activityList.innerHTML = activities
+                .slice(-5)
+                .reverse()
+                .map(activity => `
+                    <div class="activity-item ${activity.type}">
+                        <span class="activity-time">${new Date(activity.timestamp).toLocaleDateString()}</span>
+                        <span class="activity-description">${activity.description}</span>
+                        <span class="activity-status ${activity.correct ? 'correct' : 'incorrect'}">
+                            ${activity.correct ? '✓ Correct' : '✗ Incorrect'}
+                        </span>
+                    </div>
+                `)
+                .join('');
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all your progress? This cannot be undone.')) {
+                localStorage.removeItem('learningProgress');
+                displayProgress();
+                alert('Progress has been reset!');
+            }
+        }
+    </script>
+</body>
+</html>

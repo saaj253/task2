@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzes - LearnHub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>LearnHub</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="puzzles.html" class="nav-link">Puzzles</a></li>
+                <li><a href="quizzes.html" class="nav-link active">Quizzes</a></li>
+                <li><a href="progress.html" class="nav-link">My Progress</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <h1>Knowledge Quizzes</h1>
+        <p>Test your understanding with comprehensive quizzes</p>
+    </section>
+
+    <!-- Quizzes Container -->
+    <section class="content-container">
+        <div class="quizzes-grid" id="quizzesGrid">
+            <!-- Quizzes will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content quiz-modal">
+            <span class="close" onclick="closeQuizModal()">&times;</span>
+            <div class="quiz-container" id="quizContainer">
+                <!-- Quiz content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 LearnHub. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Quiz data
+        const quizzes = [
+            {
+                id: 1,
+                title: 'JavaScript Basics',
+                description: 'Test your knowledge of JavaScript fundamentals',
+                duration: '15 min',
+                questions: [
+                    {
+                        question: 'What is the output of typeof undefined?',
+                        options: ['object', 'undefined', 'null', 'unknown'],
+                        answer: 'undefined'
+                    },
+                    {
+                        question: 'Which of the following is a primitive data type?',
+                        options: ['object', 'array', 'string', 'function'],
+                        answer: 'string'
+                    },
+                    {
+                        question: 'What does JSON stand for?',
+                        options: ['JavaScript Object Notation', 'JavaScript Online Notation', 'Java Standard Object Name', 'JavaScript Operator Notation'],
+                        answer: 'JavaScript Object Notation'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: 'HTML & CSS',
+                description: 'Master the basics of web development markup and styling',
+                duration: '20 min',
+                questions: [
+                    {
+                        question: 'What does HTML stand for?',
+                        options: ['Hyper Text Markup Language', 'High Tech Modern Language', 'Home Tool Markup Language', 'Hyperlinks and Text Markup Language'],
+                        answer: 'Hyper Text Markup Language'
+                    },
+                    {
+                        question: 'Which CSS property is used to change text color?',
+                        options: ['text-color', 'font-color', 'color', 'text-style'],
+                        answer: 'color'
+                    },
+                    {
+                        question: 'What is the correct syntax for an external style sheet?',
+                        options: ['<link rel="stylesheet" href="style.css">', '<stylesheet href="style.css">', '<style src="style.css">', '<css href="style.css">'],
+                        answer: '<link rel="stylesheet" href="style.css">'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: 'Python Programming',
+                description: 'Python fundamentals and best practices',
+                duration: '25 min',
+                questions: [
+                    {
+                        question: 'What is the correct way to create a list in Python?',
+                        options: ['[1, 2, 3]', '(1, 2, 3)', '{1, 2, 3}', '<1, 2, 3>'],
+                        answer: '[1, 2, 3]'
+                    },
+                    {
+                        question: 'What does len() function do?',
+                        options: ['Returns the length of an object', 'Converts to lowercase', 'Creates a new list', 'Returns the time'],
+                        answer: 'Returns the length of an object'
+                    },
+                    {
+                        question: 'Which keyword is used to create a function in Python?',
+                        options: ['function', 'def', 'define', 'func'],
+                        answer: 'def'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: 'Database Design',
+                description: 'Understand relational databases and SQL',
+                duration: '30 min',
+                questions: [
+                    {
+                        question: 'What does SQL stand for?',
+                        options: ['Structured Query Language', 'Standard Query Language', 'Simple Query Language', 'Structured Question Language'],
+                        answer: 'Structured Query Language'
+                    },
+                    {
+                        question: 'Which keyword is used to select all columns from a table?',
+                        options: ['SELECT *', 'SELECT ALL', 'SELECT COLUMNS', 'SELECT _'],
+                        answer: 'SELECT *'
+                    },
+                    {
+                        question: 'What is a PRIMARY KEY in a database?',
+                        options: ['A column that uniquely identifies each row', 'The first column in a table', 'A column with numbers only', 'A backup key'],
+                        answer: 'A column that uniquely identifies each row'
+                    }
+                ]
+            }
+        ];
+
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let quizAnswers = [];
+
+        // Load quizzes on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuizzes();
+        });
+
+        function loadQuizzes() {
+            const grid = document.getElementById('quizzesGrid');
+            grid.innerHTML = '';
+
+            quizzes.forEach(quiz => {
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.innerHTML = `
+                    <div class="quiz-header">
+                        <h3>${quiz.title}</h3>
+                        <span class="quiz-duration">⏱ ${quiz.duration}</span>
+                    </div>
+                    <p>${quiz.description}</p>
+                    <p class="quiz-questions">${quiz.questions.length} Questions</p>
+                    <button class="btn btn-primary" onclick="startQuiz(${quiz.id})">Start Quiz</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function startQuiz(quizId) {
+            currentQuiz = quizzes.find(q => q.id === quizId);
+            currentQuestionIndex = 0;
+            quizAnswers = new Array(currentQuiz.questions.length).fill(null);
+            document.getElementById('quizModal').style.display = 'block';
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const question = currentQuiz.questions[currentQuestionIndex];
+            const container = document.getElementById('quizContainer');
+            const progress = ((currentQuestionIndex + 1) / currentQuiz.questions.length) * 100;
+
+            let optionsHTML = question.options.map((option, index) => `
+                <label class="option-label">
+                    <input type="radio" name="quiz-answer" value="${option}" 
+                        ${quizAnswers[currentQuestionIndex] === option ? 'checked' : ''}>
+                    <span>${option}</span>
+                </label>
+            `).join('');
+
+            container.innerHTML = `
+                <h2>${currentQuiz.title}</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progress}%"></div>
+                </div>
+                <p class="question-counter">Question ${currentQuestionIndex + 1} of ${currentQuiz.questions.length}</p>
+                <div class="quiz-question">
+                    <h3>${question.question}</h3>
+                </div>
+                <div class="quiz-options">
+                    ${optionsHTML}
+                </div>
+                <div class="quiz-navigation">
+                    ${currentQuestionIndex > 0 ? `<button class="btn btn-secondary" onclick="previousQuestion()">Previous</button>` : ''}
+                    ${currentQuestionIndex < currentQuiz.questions.length - 1 ? `<button class="btn btn-primary" onclick="nextQuestion()">Next</button>` : `<button class="btn btn-success" onclick="submitQuiz()">Submit Quiz</button>`}
+                </div>
+            `;
+        }
+
+        function nextQuestion() {
+            const selected = document.querySelector('input[name="quiz-answer"]:checked');
+            if (selected) {
+                quizAnswers[currentQuestionIndex] = selected.value;
+                if (currentQuestionIndex < currentQuiz.questions.length - 1) {
+                    currentQuestionIndex++;
+                    displayQuestion();
+                }
+            } else {
+                alert('Please select an answer before proceeding');
+            }
+        }
+
+        function previousQuestion() {
+            const selected = document.querySelector('input[name="quiz-answer"]:checked');
+            if (selected) {
+                quizAnswers[currentQuestionIndex] = selected.value;
+            }
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        function submitQuiz() {
+            const selected = document.querySelector('input[name="quiz-answer"]:checked');
+            if (selected) {
+                quizAnswers[currentQuestionIndex] = selected.value;
+            }
+
+            // Calculate score
+            let correctAnswers = 0;
+            currentQuiz.questions.forEach((question, index) => {
+                if (quizAnswers[index] === question.answer) {
+                    correctAnswers++;
+                }
+            });
+
+            const percentage = Math.round((correctAnswers / currentQuiz.questions.length) * 100);
+            const container = document.getElementById('quizContainer');
+
+            container.innerHTML = `
+                <h2>Quiz Completed!</h2>
+                <div class="quiz-result">
+                    <div class="result-score">
+                        <h3>${percentage}%</h3>
+                        <p>Your Score</p>
+                    </div>
+                    <p class="result-details">${correctAnswers} out of ${currentQuiz.questions.length} correct</p>
+                    <button class="btn btn-primary" onclick="closeQuizModal()">Close</button>
+                </div>
+            `;
+
+            updateProgress('quiz', true, percentage);
+        }
+
+        function closeQuizModal() {
+            document.getElementById('quizModal').style.display = 'none';
+            loadQuizzes();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('quizModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+                loadQuizzes();
+            }
+        }
+    </script>
+</body>
+</html>
